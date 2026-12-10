@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
@@ -25,7 +26,7 @@ export default function Header() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
         {/* LOGO + NOMBRE */}
-        <a
+        <Link
           href="/#inicio"
           aria-label="Los Toros de Alicante - Inicio"
           className="flex items-center gap-3"
@@ -44,18 +45,18 @@ export default function Header() {
           <span className="toros-font hidden text-3xl text-[#30CED8] sm:block">
             TOrOS
           </span>
-        </a>
+        </Link>
 
         {/* MENÚ ESCRITORIO */}
         <nav className="hidden items-center gap-8 text-white md:flex">
           {navigation.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="text-sm font-semibold transition hover:text-[#30CED8]"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -63,12 +64,12 @@ export default function Header() {
         <div className="flex items-center gap-3">
 
           {/* BOTÓN ÚNETE */}
-          <a
+          <Link
             href="/unete"
             className="hidden rounded-full bg-[#30CED8] px-6 py-2 font-semibold text-black transition hover:scale-105 hover:bg-white sm:inline-flex"
           >
             ÚNETE
-          </a>
+          </Link>
 
           {/* BOTÓN MENÚ MÓVIL */}
           <button
@@ -94,23 +95,23 @@ export default function Header() {
           <nav className="mx-auto flex max-w-7xl flex-col px-6 py-6">
 
             {navigation.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
                 className="border-b border-white/5 py-4 text-sm font-bold uppercase tracking-[0.12em] text-gray-300 transition hover:text-[#30CED8]"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
 
-            <a
+            <Link
               href="/unete"
               onClick={() => setMenuOpen(false)}
               className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-[#30CED8] px-6 text-sm font-black uppercase tracking-[0.1em] text-black transition hover:bg-white"
             >
               Únete a Los Toros
-            </a>
+            </Link>
 
           </nav>
         </div>
